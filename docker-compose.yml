@@ -1,0 +1,65 @@
+# ==========================================================
+# OMNILIFE AI ORCHESTRATOR — full stack (frontend + backend + Postgres)
+#
+#   docker compose up --build
+#   → frontend  http://localhost:8080   (nginx serves the SPA, proxies /api)
+#   → backend   http://localhost:8000   (FastAPI + Swagger at /docs)
+#
+# Runs in DEMO MODE: no API keys, deterministic rule-based LLM,
+# keyword RAG, synthetic data. Safe educational prototype only.
+# ==========================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: omnilife
+      POSTGRES_PASSWORD: omnilife
+      POSTGRES_DB: omnilife
+    volumes:
+      - omnilife_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omnilife -d omnilife"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Uncomment to inspect the DB from the host:
+    # ports:
+    #   - "5432:5432"
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      # Talk to the Postgres service (image bundles psycopg2-binary).
+      DATABASE_URL: postgresql+psycopg2://omnilife:omnilife@postgres:5432/omnilife
+      JWT_SECRET: change-me-in-production-use-a-long-random-string
+      LLM_PROVIDER: none        # deterministic rule-based explanations
+      VECTOR_BACKEND: keyword   # no embeddings needed in the lean image
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Exposed so you can open Swagger at http://localhost:8000/docs during a demo.
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s   # allow the one-time seed to finish
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  omnilife_pgdata:

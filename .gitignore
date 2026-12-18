@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Env / secrets
+.env
+*.env
+!.env.example
+
+# Databases / data artifacts
+*.db
+*.sqlite3
+data/vector_store/
+data/uploads/
+backend/omnilife.db
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Explicit backend data exclusions
+backend/data/vector_store/
+backend/data/uploads/
+
+# Local backup and test artifacts
+backend/app/services/*.backup
+backend/ocr_test.png

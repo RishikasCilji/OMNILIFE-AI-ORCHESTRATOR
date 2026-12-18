@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+omnilife.db
+*.db
+data/vector_store
+data/uploads
+.env
+tests
