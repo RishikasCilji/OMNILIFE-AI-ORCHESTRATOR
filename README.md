@@ -73,7 +73,7 @@ OMNILIFE is designed around a modular, multi-agent architecture.
 
 <p align="center">
   <img
-    src="https://github.com/user-attachments/assets/867577a3-9fe2-49a9-aef1-4f09097545b9"
+    src="https://github.com/user-attachments/assets/f7898a71-45aa-4d86-8eda-10ac130dc36e" />
     alt="OmniLife Five-Layer System Architecture"
     width="850"
   />
