@@ -70,7 +70,7 @@ Eligibility and scheme information should be verified against official sources.
 ## System Architecture
 
 OMNILIFE is designed around a modular, multi-agent architecture.
-<img width="2346" height="1552" alt="image" src="https://github.com/user-attachments/assets/f1ea03e6-5cfa-4401-a0e9-6a9ff71dc8c1" />
+<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/867577a3-9fe2-49a9-aef1-4f09097545b9" />
 
 
 **Conceptual workflow:**
