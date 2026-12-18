@@ -70,8 +70,18 @@ Eligibility and scheme information should be verified against official sources.
 ## System Architecture
 
 OMNILIFE is designed around a modular, multi-agent architecture.
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/867577a3-9fe2-49a9-aef1-4f09097545b9" />
 
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/867577a3-9fe2-49a9-aef1-4f09097545b9"
+    alt="OmniLife Five-Layer System Architecture"
+    width="850"
+  />
+</p>
+
+<p align="center">
+  <em>Figure: Five-layer architecture of the OmniLife AI Orchestrator.</em>
+</p>
 
 **Conceptual workflow:**
 
